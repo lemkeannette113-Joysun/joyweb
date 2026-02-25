@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Joy Sun 的 AI 作品集</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.birds.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cyan:#00f5ff;--purple:#bf00ff;--pink:#ff006e;--bg:#0a0a0f}
+body{background:var(--bg);color:#e0e0e0;font-family:'Segoe UI',system-ui,sans-serif;overflow-x:hidden}
+#hero{position:relative;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem}
+#vanta-bg{position:absolute;inset:0;z-index:0}
+.hero-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:1.2rem}
+.avatar-wrap{width:130px;height:130px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--cyan),var(--purple),var(--pink));box-shadow:0 0 20px var(--cyan),0 0 40px var(--purple),0 0 60px rgba(255,0,110,.4);animation:avatarPulse 3s ease-in-out infinite}
+@keyframes avatarPulse{0%,100%{box-shadow:0 0 20px var(--cyan),0 0 40px var(--purple),0 0 60px rgba(255,0,110,.4)}50%{box-shadow:0 0 35px var(--cyan),0 0 65px var(--purple),0 0 90px rgba(255,0,110,.6)}}
+.avatar-wrap img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#1a1a2e}
+.hero-title{font-size:clamp(2rem,6vw,3.6rem);font-weight:800;letter-spacing:.02em;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--cyan));background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:gradientShift 4s linear infinite;position:relative}
+@keyframes gradientShift{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.hero-title::before,.hero-title::after{content:attr(data-text);position:absolute;inset:0;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--cyan));background-size:300% 100%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-title::before{animation:glitch1 5s infinite;clip-path:polygon(0 20%,100% 20%,100% 40%,0 40%)}
+.hero-title::after{animation:glitch2 5s infinite;clip-path:polygon(0 60%,100% 60%,100% 80%,0 80%)}
+@keyframes glitch1{0%,90%,100%{transform:translate(0);opacity:0}92%{transform:translate(-4px,1px);opacity:.7}94%{transform:translate(4px,-1px);opacity:.7}96%{transform:translate(0);opacity:0}}
+@keyframes glitch2{0%,88%,100%{transform:translate(0);opacity:0}90%{transform:translate(4px,2px);opacity:.6}92%{transform:translate(-4px,-2px);opacity:.6}94%{transform:translate(0);opacity:0}}
+.hero-sub{font-size:clamp(1rem,2.5vw,1.3rem);color:rgba(255,255,255,.65);letter-spacing:.05em}
+.scroll-hint{margin-top:2.5rem;font-size:.85rem;color:rgba(0,245,255,.5);animation:bounce 2s ease-in-out infinite}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+#works{max-width:1100px;margin:0 auto;padding:5rem 1.5rem 6rem}
+.group{margin-bottom:4rem}
+.section-title{font-size:clamp(1.4rem,3vw,2rem);font-weight:700;margin-bottom:2rem;color:var(--cyan);text-shadow:0 0 12px var(--cyan);display:flex;align-items:center;gap:.6rem}
+.section-title::before{content:'';display:inline-block;width:4px;height:1.2em;background:linear-gradient(to bottom,var(--cyan),var(--purple));border-radius:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.2rem}
+.card{background:rgba(255,255,255,.04);border:1px solid rgba(0,245,255,.18);border-radius:14px;padding:1.5rem 1.4rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease;text-decoration:none;color:inherit;display:flex;flex-direction:column;gap:.6rem}
+.card:not(.disabled):hover{transform:translateY(-8px);border-color:var(--cyan);box-shadow:0 0 18px rgba(0,245,255,.35),0 0 40px rgba(191,0,255,.2),0 8px 32px rgba(0,0,0,.5)}
+.card.disabled{opacity:.4;cursor:not-allowed;filter:grayscale(.5);pointer-events:none}
+.card-name{font-size:1.05rem;font-weight:600;color:#fff}
+.card-badge{display:inline-block;font-size:.72rem;padding:.2em .7em;border-radius:20px;font-weight:600;width:fit-content}
+.badge-live{background:rgba(0,245,255,.15);color:var(--cyan);border:1px solid rgba(0,245,255,.4)}
+.badge-soon{background:rgba(255,255,255,.08);color:rgba(255,255,255,.4);border:1px solid rgba(255,255,255,.15)}
+.card-desc{font-size:.85rem;color:rgba(255,255,255,.5);line-height:1.5}
+footer{text-align:center;padding:2rem;font-size:.8rem;color:rgba(255,255,255,.2);border-top:1px solid rgba(255,255,255,.05)}
+@media(max-width:480px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<section id="hero">
+  <div id="vanta-bg"></div>
+  <div class="hero-content">
+    <div class="avatar-wrap">
+      <img src="player.png" alt="Joy Sun" onerror="this.style.background='linear-gradient(135deg,#0a0a2e,#1a0a3e)'"/>
+    </div>
+    <h1 class="hero-title" data-text="Joy Sun 的 AI 作品集">Joy Sun 的 AI 作品集</h1>
+    <p class="hero-sub">欢迎和我一起玩 AI~~</p>
+    <p class="scroll-hint">↓ 向下探索</p>
+  </div>
+</section>
+
+<section id="works">
+  <div class="group">
+    <h2 class="section-title">我的 AI 游戏</h2>
+    <div class="cards">
+      <div class="card disabled">
+        <span class="card-name">消消乐</span>
+        <span class="card-badge badge-soon">即将上线</span>
+        <p class="card-desc">AI 驱动的消消乐游戏，敬请期待</p>
+      </div>
+      <div class="card disabled">
+        <span class="card-name">卡牌游戏</span>
+        <span class="card-badge badge-soon">即将上线</span>
+        <p class="card-desc">AI 卡牌对战，敬请期待</p>
+      </div>
+      <a class="card" href="https://joysun-interstellar.vercel.app/" target="_blank" rel="noopener">
+        <span class="card-name">星际战争游戏</span>
+        <span class="card-badge badge-live">● 已上线</span>
+        <p class="card-desc">AI 生成的星际战争太空射击游戏</p>
+      </a>
+      <a class="card" href="https://joysun-nmd.vercel.app/" target="_blank" rel="noopener">
+        <span class="card-name">新星防御游戏</span>
+        <span class="card-badge badge-live">● 已上线</span>
+        <p class="card-desc">保卫新星，抵御外敌入侵</p>
+      </a>
+      <a class="card" href="https://joysun-chroma-vision.vercel.app/" target="_blank" rel="noopener">
+        <span class="card-name">色彩敏感度游戏</span>
+        <span class="card-badge badge-live">● 已上线</span>
+        <p class="card-desc">挑战你的色彩分辨极限</p>
+      </a>
+      <a class="card" href="https://joysun-grammar.vercel.app/" target="_blank" rel="noopener">
+        <span class="card-name">语法练习</span>
+        <span class="card-badge badge-live">● 已上线</span>
+        <p class="card-desc">AI 辅助语法学习与练习</p>
+      </a>
+    </div>
+  </div>
+
+  <div class="group">
+    <h2 class="section-title">我的 AI 应用</h2>
+    <div class="cards">
+      <a class="card" href="https://joysun-chroma-vision.vercel.app/" target="_blank" rel="noopener">
+        <span class="card-name">色彩敏感度测试</span>
+        <span class="card-badge badge-live">● 已上线</span>
+        <p class="card-desc">专业色彩感知能力测评工具</p>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Joy Sun · Built with AI</footer>
+
+<script>
+VANTA.BIRDS({
+  el: "#vanta-bg",
+  mouseControls: true,
+  touchControls: true,
+  gyroControls: false,
+  minHeight: 200.00,
+  minWidth: 200.00,
+  scale: 1.00,
+  scaleMobile: 1.00,
+  backgroundColor: 0x0a0a0f,
+  color1: 0x00f5ff,
+  color2: 0xbf00ff,
+  colorMode: "lerp",
+  birdSize: 1.2,
+  wingSpan: 28.00,
+  speedLimit: 4.00,
+  separation: 60.00,
+  alignment: 50.00,
+  cohesion: 50.00,
+  quantity: 3.00
+});
+</script>
+</body>
+</html>
